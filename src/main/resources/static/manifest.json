@@ -1,0 +1,10 @@
+{
+  "name": "Nurlu Kelimeler - Osmanlıca Kelime Oyunu",
+  "short_name": "Nurlu Kelimeler",
+  "description": "Çocuklar için Osmanlıca-Türkçe kelime öğrenme uygulaması",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f0",
+  "theme_color": "#0f766e",
+  "lang": "tr"
+}

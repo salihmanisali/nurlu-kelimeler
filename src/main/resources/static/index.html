@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Nurlu Kelimeler - Osmanlıca Kelime Oyunu</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=1">
+</head>
+<body>
+<div class="app-container">
+    <header class="app-header">
+        <a href="/" class="brand" id="brandHome">🌙 Nurlu Kelimeler</a>
+        <a href="/admin.html" class="icon-link" title="Ayarlar ve Kelime Yönetimi" aria-label="Ayarlar">⚙️</a>
+    </header>
+
+    <div class="app-main">
+        <!-- Yön ve Tek Kişilik Mod -->
+        <section class="controls-panel" id="controlsPanel" aria-label="Çalışma Ayarları">
+            <div class="segmented" role="group" aria-label="Çalışma Yönü">
+                <button type="button" class="seg-btn active" id="dirOsmTr" data-dir="osm-tr">🌙 Osmanlıca → Türkçe</button>
+                <button type="button" class="seg-btn" id="dirTrOsm" data-dir="tr-osm">🇹🇷 Türkçe → Osmanlıca</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Çalışma Usulü">
+                <button type="button" class="seg-btn active" id="modeCards" data-mode="cards">🃏 Kartlar</button>
+                <button type="button" class="seg-btn" id="modeQuiz" data-mode="quiz">🎯 Test (4 Şık)</button>
+            </div>
+            <div class="auto-speak-row">
+                <label for="autoSpeakToggle">
+                    <input type="checkbox" id="autoSpeakToggle" checked>
+                    Otomatik seslendir
+                </label>
+                <span id="ttsStatus">🔊 Ses hazır</span>
+            </div>
+        </section>
+
+        <!-- 1. ANA EKRAN (TÜM PAKETLER) -->
+        <main id="homeView">
+            <button type="button" class="btn btn-accent review-btn" id="startReviewBtn">
+                🎲 Karışık Tekrar (10 Kelime)
+            </button>
+
+            <div class="section-title">📦 Kelime Paketleri</div>
+            <div class="packs-list" id="packsList">
+                <div class="empty-box">Paketler yükleniyor...</div>
+            </div>
+        </main>
+
+        <!-- 2. QR BEKLEME EKRANI (2 KİŞİLİK ODA KURAN) -->
+        <main id="qrWaitView" class="hidden">
+            <div class="qr-card">
+                <h2 class="qr-title" id="qrPackTitle">👥 2 Kişilik Oyun</h2>
+                <p class="qr-sub">
+                    Yanındaki arkadaşın telefonunun kamerasıyla bu QR kodu okutsun.<br>
+                    <strong>Sen soruları ve cevapları göreceksin, arkadaşın sadece soruyu görecek!</strong>
+                </p>
+                <div class="qr-box">
+                    <img id="qrImage" alt="Odaya Katılım QR Kodu">
+                </div>
+                <div class="qr-timer" id="qrTimerText">QR yenilenmesine: 60 sn</div>
+                <button type="button" class="btn btn-outline" id="cancelQrBtn">İptal Et</button>
+            </div>
+        </main>
+
+        <!-- 3. İKİ KİŞİLİK CANLI OYUN EKRANI -->
+        <main id="twoPlayerView" class="hidden">
+            <div class="study-topbar">
+                <button type="button" class="back-btn" id="leaveRoomBtn">← Çık</button>
+                <div class="study-label" id="mpTitle">Paket</div>
+                <div class="progress-counter" id="mpProgressText">1 / 10</div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="mpProgressBar"></div>
+            </div>
+
+            <div class="role-banner role-asker" id="mpRoleBanner">🎤 SORAN (Cevabı Gören)</div>
+
+            <div class="word-card">
+                <div class="word-emoji" id="mpEmoji">✨</div>
+                <div class="lang-tag" id="mpPromptLang">OSMANLICA</div>
+                <div class="main-word" id="mpPromptWord">Nur</div>
+                <div class="ottoman-script hidden" id="mpPromptScript" dir="rtl">نور</div>
+
+                <div class="speech-row">
+                    <button type="button" class="speak-btn" id="mpSpeakPromptBtn">🔊 Dinle</button>
+                    <button type="button" class="speak-btn" id="mpSpeakPromptSlowBtn">🐢 Yavaş</button>
+                </div>
+
+                <!-- Sadece SORAN kişiye gösterilir; Tahmin edene sunucudan bile gönderilmez -->
+                <div class="answer-box hidden" id="mpAnswerBox">
+                    <div class="lang-tag" id="mpAnswerLang">TÜRKÇE</div>
+                    <div class="answer-word" id="mpAnswerWord">Işık</div>
+                    <div class="ottoman-script hidden" id="mpAnswerScript" dir="rtl"></div>
+                </div>
+            </div>
+
+            <!-- Soran kişinin butonları -->
+            <div class="action-grid hidden" id="mpAskerButtons">
+                <button type="button" class="btn btn-warning" id="mpRetryBtn">🔄 Tekrar Sor</button>
+                <button type="button" class="btn btn-success" id="mpKnownBtn">✅ Bildi!</button>
+            </div>
+
+            <!-- Tahmin eden kişinin bilgi kutusu -->
+            <div class="guesser-hint hidden" id="mpGuesserHint">
+                🗣️ Cevabını sesli söyle! Soran arkadaşın onaylayınca sonraki kelimeye geçilecek.
+            </div>
+        </main>
+
+        <!-- 4. TEK KİŞİLİK ÇALIŞMA EKRANI -->
+        <main id="studyView" class="hidden">
+            <div class="study-topbar">
+                <button type="button" class="back-btn" id="backHomeBtn">← Paketler</button>
+                <div class="study-label" id="studyTitle">Paket</div>
+                <div class="progress-counter" id="progressText">1 / 10</div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <!-- Kart Modu -->
+            <div id="cardModeArea">
+                <div class="word-card" id="flashcard">
+                    <div class="word-emoji" id="cardEmoji">✨</div>
+                    <div class="lang-tag" id="questionLangTag">OSMANLICA</div>
+                    <div class="main-word" id="questionWord">Nur</div>
+                    <div class="ottoman-script hidden" id="questionOttomanScript" dir="rtl">نور</div>
+
+                    <div class="speech-row">
+                        <button type="button" class="speak-btn" id="speakQuestionBtn">🔊 Dinle</button>
+                        <button type="button" class="speak-btn" id="speakQuestionSlowBtn">🐢 Yavaş</button>
+                    </div>
+
+                    <div class="answer-box hidden" id="answerBox">
+                        <div class="lang-tag" id="answerLangTag">TÜRKÇE</div>
+                        <div class="answer-word" id="answerWord">Işık</div>
+                        <div class="ottoman-script hidden" id="answerOttomanScript" dir="rtl"></div>
+                        <div class="speech-row">
+                            <button type="button" class="speak-btn" id="speakAnswerBtn">🔊 Dinle</button>
+                            <button type="button" class="speak-btn" id="speakAnswerSlowBtn">🐢 Yavaş</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="revealBtn">👀 Cevabı Göster</button>
+
+                <div class="action-grid hidden" id="judgeButtons">
+                    <button type="button" class="btn btn-warning" id="retryBtn">🔄 Tekrar Sor</button>
+                    <button type="button" class="btn btn-success" id="knewBtn">✅ Bildim!</button>
+                </div>
+            </div>
+
+            <!-- Test (4 Şıklı) Modu -->
+            <div id="quizModeArea" class="hidden">
+                <div class="word-card">
+                    <div class="word-emoji" id="quizEmoji">✨</div>
+                    <div class="lang-tag" id="quizLangTag">OSMANLICA</div>
+                    <div class="main-word" id="quizWord">Nur</div>
+                    <div class="ottoman-script hidden" id="quizOttomanScript" dir="rtl">نور</div>
+                    <div class="speech-row">
+                        <button type="button" class="speak-btn" id="speakQuizBtn">🔊 Dinle</button>
+                        <button type="button" class="speak-btn" id="speakQuizSlowBtn">🐢 Yavaş</button>
+                    </div>
+                </div>
+
+                <div class="quiz-options" id="quizOptions"></div>
+            </div>
+        </main>
+
+        <!-- 5. BİTİŞ / TEBRİK EKRANI -->
+        <main id="doneView" class="hidden">
+            <div class="done-card">
+                <div class="done-emoji">🏆</div>
+                <h2 class="done-title">Maşallah!</h2>
+                <p class="done-desc" id="doneSummary">Paketi başarıyla tamamladın!</p>
+                <div class="done-actions" id="soloDoneActions">
+                    <button type="button" class="btn btn-primary" id="restartSessionBtn">🔁 Tekrar Çalış</button>
+                    <button type="button" class="btn btn-outline" id="doneHomeBtn">📦 Başka Paket Seç</button>
+                </div>
+                <div class="done-actions hidden" id="mpDoneActions">
+                    <button type="button" class="btn btn-primary" id="mpSwapRestartBtn">🔄 Rolleri Değiştir &amp; Tekrar Oyna</button>
+                    <button type="button" class="btn btn-accent" id="mpSameRestartBtn">🔁 Aynı Rollerle Tekrar Oyna</button>
+                    <button type="button" class="btn btn-outline" id="mpDoneHomeBtn">📦 Paketlere Dön</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="app-footer">
+        <a href="https://www.salihefe.info" target="_blank" rel="noopener noreferrer">&copy; 2026 Nurlu Kelimeler &bull; Salih Manisalı &bull; www.salihefe.info</a>
+    </footer>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="/app.js?v=1"></script>
+</body>
+</html>
