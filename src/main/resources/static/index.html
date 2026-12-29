@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=3">
+    <link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
 <div class="app-container">
@@ -94,11 +94,6 @@
                 <div class="main-word" id="mpPromptWord">Nur</div>
                 <div class="ottoman-script hidden" id="mpPromptScript" dir="rtl">نور</div>
 
-                <div class="speech-row">
-                    <button type="button" class="speak-btn" id="mpSpeakPromptBtn">🔊 Dinle</button>
-                    <button type="button" class="speak-btn" id="mpSpeakPromptSlowBtn">🐢 Yavaş</button>
-                </div>
-
                 <!-- Sadece SORAN kişiye gösterilir; Tahmin edene sunucudan bile gönderilmez -->
                 <div class="answer-box hidden" id="mpAnswerBox">
                     <div class="lang-tag" id="mpAnswerLang">TÜRKÇE</div>
@@ -139,19 +134,10 @@
                     <div class="main-word" id="questionWord">Nur</div>
                     <div class="ottoman-script hidden" id="questionOttomanScript" dir="rtl">نور</div>
 
-                    <div class="speech-row">
-                        <button type="button" class="speak-btn" id="speakQuestionBtn">🔊 Dinle</button>
-                        <button type="button" class="speak-btn" id="speakQuestionSlowBtn">🐢 Yavaş</button>
-                    </div>
-
                     <div class="answer-box hidden" id="answerBox">
                         <div class="lang-tag" id="answerLangTag">TÜRKÇE</div>
                         <div class="answer-word" id="answerWord">Işık</div>
                         <div class="ottoman-script hidden" id="answerOttomanScript" dir="rtl"></div>
-                        <div class="speech-row">
-                            <button type="button" class="speak-btn" id="speakAnswerBtn">🔊 Dinle</button>
-                            <button type="button" class="speak-btn" id="speakAnswerSlowBtn">🐢 Yavaş</button>
-                        </div>
                     </div>
                 </div>
 
@@ -170,10 +156,6 @@
                     <div class="lang-tag" id="quizLangTag">OSMANLICA</div>
                     <div class="main-word" id="quizWord">Nur</div>
                     <div class="ottoman-script hidden" id="quizOttomanScript" dir="rtl">نور</div>
-                    <div class="speech-row">
-                        <button type="button" class="speak-btn" id="speakQuizBtn">🔊 Dinle</button>
-                        <button type="button" class="speak-btn" id="speakQuizSlowBtn">🐢 Yavaş</button>
-                    </div>
                 </div>
 
                 <div class="quiz-options" id="quizOptions"></div>
@@ -215,7 +197,7 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="/app.js?v=3"></script>
+<script src="/app.js?v=4"></script>
 <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {

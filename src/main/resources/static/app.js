@@ -30,55 +30,6 @@
         lastMpPrompt: null
     };
 
-    // --- Speech Synthesis (Android / Redmi 8 compatible) ---
-    var ttsSupported = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
-    var cachedVoices = [];
-
-    function loadVoices() {
-        if (!ttsSupported) return;
-        cachedVoices = window.speechSynthesis.getVoices() || [];
-    }
-
-    if (ttsSupported) {
-        loadVoices();
-        if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
-            window.speechSynthesis.onvoiceschanged = loadVoices;
-        }
-    }
-
-    function pickVoice(langPrefix) {
-        if (!cachedVoices.length) loadVoices();
-        var prefix = langPrefix.toLowerCase();
-        var exact = null;
-        var partial = null;
-        for (var i = 0; i < cachedVoices.length; i++) {
-            var v = cachedVoices[i];
-            var vLang = (v.lang || "").toLowerCase().replace("_", "-");
-            if (vLang === prefix) {
-                exact = v;
-                break;
-            }
-            if (!partial && vLang.indexOf(prefix.split("-")[0]) === 0) {
-                partial = v;
-            }
-        }
-        return exact || partial;
-    }
-
-    function speakText(text, lang, rate) {
-        if (!ttsSupported || !text) return;
-        try {
-            window.speechSynthesis.cancel();
-            var utter = new SpeechSynthesisUtterance(text);
-            utter.lang = lang || "tr-TR";
-            utter.rate = rate || 0.85;
-            utter.pitch = 1.0;
-            var voice = pickVoice(utter.lang);
-            if (voice) utter.voice = voice;
-            window.speechSynthesis.speak(utter);
-        } catch (e) {}
-    }
-
     // --- Completed packs in localStorage ---
     function getCompletedPacks() {
         try {
@@ -753,7 +704,6 @@
 
     document.getElementById("brandHome").addEventListener("click", function (e) {
         e.preventDefault();
-        if (ttsSupported) window.speechSynthesis.cancel();
         if (state.roomId) {
             leaveActiveRoom();
         } else {
@@ -769,55 +719,12 @@
     document.getElementById("mpSwapRestartBtn").addEventListener("click", function () { restartRoom(true); });
     document.getElementById("mpSameRestartBtn").addEventListener("click", function () { restartRoom(false); });
 
-    document.getElementById("mpSpeakPromptBtn").addEventListener("click", function () {
-        if (!state.roomState || !state.roomState.currentCard) return;
-        var c = state.roomState.currentCard;
-        speakText(c.prompt, c.promptLang, 0.85);
-    });
-    document.getElementById("mpSpeakPromptSlowBtn").addEventListener("click", function () {
-        if (!state.roomState || !state.roomState.currentCard) return;
-        var c = state.roomState.currentCard;
-        speakText(c.prompt, c.promptLang, 0.55);
-    });
-
     document.getElementById("backHomeBtn").addEventListener("click", function () {
-        if (ttsSupported) window.speechSynthesis.cancel();
         showView("homeView");
     });
     document.getElementById("revealBtn").addEventListener("click", revealCard);
     document.getElementById("knewBtn").addEventListener("click", markKnew);
     document.getElementById("retryBtn").addEventListener("click", markRetry);
-
-    document.getElementById("speakQuestionBtn").addEventListener("click", function () {
-        if (!state.currentWord) return;
-        var pa = getPromptAndAnswer(state.currentWord);
-        speakText(pa.promptText, pa.promptLang, 0.85);
-    });
-    document.getElementById("speakQuestionSlowBtn").addEventListener("click", function () {
-        if (!state.currentWord) return;
-        var pa = getPromptAndAnswer(state.currentWord);
-        speakText(pa.promptText, pa.promptLang, 0.55);
-    });
-    document.getElementById("speakAnswerBtn").addEventListener("click", function () {
-        if (!state.currentWord) return;
-        var pa = getPromptAndAnswer(state.currentWord);
-        speakText(pa.answerText, pa.answerLang, 0.85);
-    });
-    document.getElementById("speakAnswerSlowBtn").addEventListener("click", function () {
-        if (!state.currentWord) return;
-        var pa = getPromptAndAnswer(state.currentWord);
-        speakText(pa.answerText, pa.answerLang, 0.55);
-    });
-    document.getElementById("speakQuizBtn").addEventListener("click", function () {
-        if (!state.currentWord) return;
-        var pa = getPromptAndAnswer(state.currentWord);
-        speakText(pa.promptText, pa.promptLang, 0.85);
-    });
-    document.getElementById("speakQuizSlowBtn").addEventListener("click", function () {
-        if (!state.currentWord) return;
-        var pa = getPromptAndAnswer(state.currentWord);
-        speakText(pa.promptText, pa.promptLang, 0.55);
-    });
 
     document.getElementById("restartSessionBtn").addEventListener("click", function () {
         beginSoloSession(state.sessionKey, state.sessionTitle, state.originalWords);
