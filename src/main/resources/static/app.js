@@ -855,7 +855,101 @@
         showView("homeView");
     });
 
+    // --- PWA Install Button ---
+    var deferredInstallPrompt = null;
+    var installPwaBtn = document.getElementById("installPwaBtn");
+    var installHelpModal = document.getElementById("installHelpModal");
+    var installHelpBody = document.getElementById("installHelpBody");
+    var closeInstallHelpBtn = document.getElementById("closeInstallHelpBtn");
+
+    function isStandaloneMode() {
+        var dm = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+        return Boolean(dm || window.navigator.standalone === true);
+    }
+
+    function isIosDevice() {
+        var ua = window.navigator.userAgent || "";
+        var iOS = /iPad|iPhone|iPod/.test(ua);
+        var iPadOs = window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+        return iOS || iPadOs;
+    }
+
+    function updateInstallButtonVisibility() {
+        if (!installPwaBtn) return;
+        if (isStandaloneMode()) {
+            installPwaBtn.classList.add("hidden");
+        } else {
+            installPwaBtn.classList.remove("hidden");
+        }
+    }
+
+    function openInstallHelpModal() {
+        if (!installHelpModal || !installHelpBody) return;
+        if (isIosDevice()) {
+            installHelpBody.innerHTML =
+                "<ol>" +
+                "<li>Safari ekranının altındaki <strong>Paylaş (⬆️)</strong> simgesine dokun.</li>" +
+                "<li>Açılan listede <strong>Ana Ekrana Ekle</strong> seçeneğini bul ve dokun.</li>" +
+                "<li>Sağ üstteki <strong>Ekle</strong> butonuna bas.</li>" +
+                "</ol>";
+        } else {
+            installHelpBody.innerHTML =
+                "<ol>" +
+                "<li>Tarayıcının sağ üstündeki menüye (<strong>⋮</strong>) dokun.</li>" +
+                "<li><strong>Uygulamayı yükle</strong> veya <strong>Ana ekrana ekle</strong> seçeneğine dokun.</li>" +
+                "<li>Açılan onay penceresinde <strong>Yükle</strong> butonuna bas.</li>" +
+                "</ol>";
+        }
+        installHelpModal.classList.remove("hidden");
+    }
+
+    function closeInstallHelpModal() {
+        if (installHelpModal) installHelpModal.classList.add("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallButtonVisibility();
+    });
+
+    window.addEventListener("appinstalled", function () {
+        deferredInstallPrompt = null;
+        if (installPwaBtn) installPwaBtn.classList.add("hidden");
+        closeInstallHelpModal();
+        showToast("Uygulama telefona yüklendi! 🎉");
+    });
+
+    if (installPwaBtn) {
+        installPwaBtn.addEventListener("click", function () {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then(function (choice) {
+                    if (choice && choice.outcome === "accepted") {
+                        installPwaBtn.classList.add("hidden");
+                        showToast("Uygulama yükleniyor...");
+                    }
+                    deferredInstallPrompt = null;
+                }).catch(function () {
+                    deferredInstallPrompt = null;
+                });
+            } else {
+                openInstallHelpModal();
+            }
+        });
+    }
+
+    if (closeInstallHelpBtn) {
+        closeInstallHelpBtn.addEventListener("click", closeInstallHelpModal);
+    }
+    if (installHelpModal) {
+        installHelpModal.addEventListener("click", function (e) {
+            if (e.target === installHelpModal) closeInstallHelpModal();
+        });
+    }
+
     // --- Init ---
+    updateInstallButtonVisibility();
     syncControlButtons();
     loadPacks();
 

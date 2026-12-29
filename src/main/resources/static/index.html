@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=1">
+    <link rel="stylesheet" href="/style.css?v=2">
 </head>
 <body>
 <div class="app-container">
@@ -46,6 +46,15 @@
 
         <!-- 1. ANA EKRAN (TÜM PAKETLER) -->
         <main id="homeView">
+            <button type="button" class="install-banner-btn hidden" id="installPwaBtn">
+                <span class="install-banner-icon" aria-hidden="true">📲</span>
+                <span class="install-banner-text">
+                    <span class="install-banner-title">Telefona Yükle</span>
+                    <span class="install-banner-sub">Ana ekrana ekle, uygulama gibi tam ekran kullan</span>
+                </span>
+                <span class="install-banner-cta">Yükle</span>
+            </button>
+
             <button type="button" class="btn btn-accent review-btn" id="startReviewBtn">
                 🎲 Karışık Tekrar (10 Kelime)
             </button>
@@ -202,9 +211,18 @@
     </footer>
 </div>
 
+<div class="modal-backdrop hidden" id="installHelpModal" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+    <div class="modal-card">
+        <div class="modal-emoji">📲</div>
+        <h3 class="modal-title" id="installHelpTitle">Telefona Nasıl Yüklenir?</h3>
+        <div class="modal-body" id="installHelpBody"></div>
+        <button type="button" class="btn btn-primary modal-close-btn" id="closeInstallHelpBtn">Tamam</button>
+    </div>
+</div>
+
 <div class="toast hidden" id="toast"></div>
 
-<script src="/app.js?v=1"></script>
+<script src="/app.js?v=2"></script>
 <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {

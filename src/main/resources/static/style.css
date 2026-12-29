@@ -798,3 +798,123 @@ body {
     max-width: 90%;
     text-align: center;
 }
+
+/* PWA Install Banner Button */
+.install-banner-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.24);
+    touch-action: manipulation;
+}
+
+.install-banner-btn:active {
+    transform: scale(0.99);
+}
+
+.install-banner-icon {
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.install-banner-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.install-banner-title {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.install-banner-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 2px;
+}
+
+.install-banner-cta {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+/* Install Help Modal */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 1000;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px 20px 18px;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+    border: 1px solid var(--border);
+}
+
+.modal-emoji {
+    font-size: 36px;
+    margin-bottom: 6px;
+}
+
+.modal-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.modal-body {
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+}
+
+.modal-body ol {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.modal-body li {
+    margin-bottom: 6px;
+}
+
+.modal-body li:last-child {
+    margin-bottom: 0;
+}
+
+.modal-close-btn {
+    width: 100%;
+}
