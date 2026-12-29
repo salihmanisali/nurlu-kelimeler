@@ -5,7 +5,6 @@
     var state = {
         direction: localStorage.getItem("nurlu_dir") || "osm-tr",
         mode: localStorage.getItem("nurlu_mode") || "cards",
-        autoSpeak: localStorage.getItem("nurlu_autospeak") !== "false",
         packs: [],
 
         // Solo session
@@ -409,12 +408,6 @@
             } else {
                 setScriptElement("mpAnswerScript", null);
             }
-
-            var cardKey = step + "|" + card.prompt + "|" + rs.retryCount;
-            if (!rs.asker && state.autoSpeak && state.lastMpPrompt !== cardKey) {
-                state.lastMpPrompt = cardKey;
-                speakText(card.prompt, card.promptLang, 0.85);
-            }
         }
     }
 
@@ -591,10 +584,6 @@
                 revealBtn.classList.remove("hidden");
                 judgeButtons.classList.add("hidden");
             }
-
-            if (state.autoSpeak && !state.revealed) {
-                speakText(pa.promptText, pa.promptLang, 0.85);
-            }
         } else {
             document.getElementById("cardModeArea").classList.add("hidden");
             document.getElementById("quizModeArea").classList.remove("hidden");
@@ -605,10 +594,6 @@
             setScriptElement("quizOttomanScript", pa.promptScript);
 
             renderQuizOptions(state.currentWord);
-
-            if (state.autoSpeak) {
-                speakText(pa.promptText, pa.promptLang, 0.85);
-            }
         }
     }
 
@@ -618,11 +603,6 @@
         document.getElementById("answerBox").classList.remove("hidden");
         document.getElementById("revealBtn").classList.add("hidden");
         document.getElementById("judgeButtons").classList.remove("hidden");
-
-        var pa = getPromptAndAnswer(state.currentWord);
-        if (state.autoSpeak) {
-            speakText(pa.answerText, pa.answerLang, 0.85);
-        }
     }
 
     function markKnew() {
@@ -707,7 +687,6 @@
             state.quizLocked = true;
             btn.classList.add("correct");
             if (!state.quizHadWrongOnCurrent) state.quizCorrectFirstTry++;
-            if (state.autoSpeak) speakText(state.currentWord.ottoman, "tr-TR", 0.85);
             setTimeout(function () {
                 state.queue.shift();
                 state.learnedCount++;
@@ -743,10 +722,6 @@
         document.getElementById("dirTrOsm").classList.toggle("active", state.direction === "tr-osm");
         document.getElementById("modeCards").classList.toggle("active", state.mode === "cards");
         document.getElementById("modeQuiz").classList.toggle("active", state.mode === "quiz");
-        document.getElementById("autoSpeakToggle").checked = state.autoSpeak;
-        if (!ttsSupported) {
-            document.getElementById("ttsStatus").textContent = "🔇 Ses desteklenmiyor";
-        }
     }
 
     function setDirection(dir) {
@@ -773,10 +748,6 @@
     document.getElementById("dirTrOsm").addEventListener("click", function () { setDirection("tr-osm"); });
     document.getElementById("modeCards").addEventListener("click", function () { setMode("cards"); });
     document.getElementById("modeQuiz").addEventListener("click", function () { setMode("quiz"); });
-    document.getElementById("autoSpeakToggle").addEventListener("change", function (e) {
-        state.autoSpeak = e.target.checked;
-        localStorage.setItem("nurlu_autospeak", state.autoSpeak ? "true" : "false");
-    });
 
     document.getElementById("startReviewBtn").addEventListener("click", startReviewSession);
 

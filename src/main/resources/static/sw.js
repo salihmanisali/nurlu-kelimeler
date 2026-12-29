@@ -1,11 +1,11 @@
-const STATIC_CACHE = 'nurlu-kelimeler-static-v2';
+const STATIC_CACHE = 'nurlu-kelimeler-static-v3';
 const API_CACHE = 'nurlu-kelimeler-api-v1';
 
 const STATIC_ASSETS = [
     '/',
     '/index.html',
-    '/style.css?v=2',
-    '/app.js?v=2',
+    '/style.css?v=3',
+    '/app.js?v=3',
     '/manifest.json',
     '/icons/icon-192.png',
     '/icons/icon-512.png',
